@@ -36,7 +36,7 @@ The app runs at http://localhost:3001.
 Copy `.env.example` to `.env`. Variables are Vite-prefixed and contain no secrets:
 
 - `VITE_APP_TITLE` — document title helper
-- `VITE_BASE_URL` — API prefix (also used as the dev-server proxy path)
+- `VITE_BASE_URL` — backend origin; the dev server proxies `/api` to this URL
 - `VITE_LOGIN_URL` — login route used by the request helper
 - `VITE_TOKEN_KEY` — `sessionStorage` key for the auth token
 

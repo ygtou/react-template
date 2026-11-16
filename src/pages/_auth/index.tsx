@@ -1,32 +1,27 @@
-import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
+import { Card, Typography } from 'antd'
+import { useAuthStore } from '@/stores/auth'
 
+/**
+ * 权限路由都写在 _auth 目录下
+ */
 export const Route = createFileRoute('/_auth/')({
-  beforeLoad: async ({ location }) => {
-    const { user } = useAuthStore.getState()
-
-    if (!user) {
-      throw redirect({ to: '/login', search: { redirect: location.href } })
-    }
-  },
-  component: Index,
+  component: DashboardPage,
 })
 
-function Index() {
-  const logout = useAuthStore(s => s.logout)
-  const navigate = useNavigate()
-
-  function handleLogout() {
-    logout()
-    navigate({ to: '/login' })
-  }
+export function DashboardPage() {
+  const nickName = useAuthStore(s => s.nickName)
+  const name = useAuthStore(s => s.name)
 
   return (
-    <div>
-      <h1>index home</h1>
-      <button type="button" onClick={handleLogout}>
-        clear token
-      </button>
-      <Outlet />
-    </div>
+    <Card>
+      <Typography.Title level={4} style={{ marginTop: 0 }}>
+        欢迎，
+        {nickName || name || '用户'}
+      </Typography.Title>
+      <Typography.Paragraph type="secondary">
+        这是系统管理首页。请从左侧菜单进入用户、角色、菜单、部门、字典和日志管理。
+      </Typography.Paragraph>
+    </Card>
   )
 }

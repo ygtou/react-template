@@ -1,23 +1,31 @@
-import { createFileRoute, redirect } from '@tanstack/react-router'
-
+import { createFileRoute, redirect, useNavigate, useSearch } from '@tanstack/react-router'
+import { useState } from 'react'
 import { useTheme } from '@/hooks/useTheme'
+import { useAuthStore } from '@/stores/auth'
+import { getToken } from '@/utils/handleToken'
+
+interface LoginSearch {
+  redirect?: string
+}
 
 export const Route = createFileRoute('/login')({
-  beforeLoad: () => {
-    const { user } = useAuthStore.getState()
-    if (user) {
-      throw redirect({ to: '/' })
+  validateSearch: (search: Record<string, unknown>): LoginSearch => ({
+    redirect: typeof search.redirect === 'string' ? search.redirect : undefined,
+  }),
+  beforeLoad: ({ search }) => {
+    if (getToken()) {
+      throw redirect({ href: search.redirect || '/' })
     }
   },
   component: LoginPage,
 })
 
-const isDev = import.meta.env.DEV
 function LoginPage() {
   const login = useAuthStore(s => s.login)
   const navigate = useNavigate()
-  const [username, setUsername] = useState(isDev ? 'admin' : '')
-  const [password, setPassword] = useState(isDev ? 'admin123' : '')
+  const { redirect: redirectTo } = useSearch({ from: '/login' })
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
@@ -29,7 +37,10 @@ function LoginPage() {
     setLoading(true)
     try {
       await login(username, password)
-      navigate({ to: '/' })
+      if (redirectTo && redirectTo.startsWith('/') && !redirectTo.startsWith('//'))
+        await navigate({ href: redirectTo })
+      else
+        await navigate({ to: '/' })
     }
     catch (err) {
       setError((err as Error).message)
@@ -75,6 +86,7 @@ function LoginPage() {
               type="text"
               placeholder="用户名"
               value={username}
+              autoComplete="username"
               onChange={e => setUsername(e.target.value)}
               className="h-11 w-full rounded-lg border border-(--border) bg-(--input-bg) py-2 pr-3 pl-10 text-[15px] text-(--text-main) transition-[border-color] outline-none placeholder:text-(--text-muted) focus:border-(--input-focus)"
             />
@@ -86,6 +98,7 @@ function LoginPage() {
               type={showPassword ? 'text' : 'password'}
               placeholder="密码"
               value={password}
+              autoComplete="current-password"
               onChange={e => setPassword(e.target.value)}
               className="h-11 w-full rounded-lg border border-(--border) bg-(--input-bg) py-2 pr-10 pl-10 text-[15px] text-(--text-main) transition-[border-color] outline-none placeholder:text-(--text-muted) focus:border-(--input-focus)"
             />

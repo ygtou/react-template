@@ -8,27 +8,43 @@
 // biome-ignore lint: disable
 export {}
 declare global {
+  const ALL_PERMISSION: typeof import('../utils/auth').ALL_PERMISSION
   const Activity: typeof import('react').Activity
+  const AntdProvider: typeof import('../components/AntdProvider').AntdProvider
   const ApiError: typeof import('../utils/request/type').ApiError
+  const AuthButton: typeof import('../components/AuthButton').AuthButton
   const ContentTypeEnum: typeof import('../utils/request/type').ContentTypeEnum
   const Fragment: typeof import('react').Fragment
+  const HOME_ROUTE: typeof import('../utils/menuPath').HOME_ROUTE
+  const NotFoundPage: typeof import('../components/NotFoundPage').NotFoundPage
   const ResultEnum: typeof import('../utils/request/type').ResultEnum
+  const SUPER_ROLE: typeof import('../utils/auth').SUPER_ROLE
   const ShowMessage: typeof import('../utils/request/type').ShowMessage
   const Suspense: typeof import('react').Suspense
   const THEME_STORAGE_KEY: typeof import('../stores/theme').THEME_STORAGE_KEY
+  const axiosInstance: typeof import('../utils/request/index').axiosInstance
   const baseURL: typeof import('../utils/request/index').baseURL
   const cache: typeof import('react').cache
   const cacheSignal: typeof import('react').cacheSignal
+  const confirm: typeof import('../utils/confirm').confirm
   const createContext: typeof import('react').createContext
   const createRef: typeof import('react').createRef
+  const findViewByPath: typeof import('../utils/menuPath').findViewByPath
+  const flattenViews: typeof import('../utils/menuPath').flattenViews
   const forwardRef: typeof import('react').forwardRef
   const getToken: typeof import('../utils/handleToken').getToken
+  const handleTree: typeof import('../utils/tree').handleTree
+  const hasPermission: typeof import('../utils/auth').hasPermission
+  const hasRole: typeof import('../utils/auth').hasRole
   const http: typeof import('../utils/request/index').http
+  const isExternal: typeof import('../utils/validate').isExternal
   const lazy: typeof import('react').lazy
   const memo: typeof import('react').memo
   const removeToken: typeof import('../utils/handleToken').removeToken
-  const request: typeof import('../utils/request/index').default
+  const request: typeof import('../utils/request/index').request
+  const resolveMenuPath: typeof import('../utils/menuPath').resolveMenuPath
   const setToken: typeof import('../utils/handleToken').setToken
+  const showingChildren: typeof import('../utils/menuPath').showingChildren
   const startTransition: typeof import('react').startTransition
   const stringifyQuery: typeof import('../utils/request/tools/queryString').stringifyQuery
   const use: typeof import('react').use
@@ -39,6 +55,7 @@ declare global {
   const useCountStore: typeof import('../stores/count').useCountStore
   const useDebugValue: typeof import('react').useDebugValue
   const useDeferredValue: typeof import('react').useDeferredValue
+  const useDict: typeof import('../hooks/useDict').useDict
   const useDictItem: typeof import('../hooks/useDict').useDictItem
   const useEffect: typeof import('react').useEffect
   const useEffectEvent: typeof import('react').useEffectEvent
@@ -51,6 +68,7 @@ declare global {
   const useNavigate: typeof import('@tanstack/react-router').useNavigate
   const useOptimistic: typeof import('react').useOptimistic
   const useParams: typeof import('@tanstack/react-router').useParams
+  const usePermissionStore: typeof import('../stores/permission').usePermissionStore
   const useReducer: typeof import('react').useReducer
   const useRef: typeof import('react').useRef
   const useRouter: typeof import('@tanstack/react-router').useRouter
@@ -66,6 +84,9 @@ declare global {
   // @ts-ignore
   export type { Theme, ThemeState, ThemeAction } from '../stores/theme'
   import('../stores/theme')
+  // @ts-ignore
+  export type { ResolvedView } from '../utils/menuPath'
+  import('../utils/menuPath')
   // @ts-ignore
   export type { ApiError, ApiResponse, RequestMeta, RequestConfig } from '../utils/request/type'
   import('../utils/request/type')

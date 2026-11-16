@@ -1,28 +1,19 @@
-import { createRouter, RouterProvider } from '@tanstack/react-router'
+import { RouterProvider } from '@tanstack/react-router'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-
-import { routeTree } from './routeTree.gen'
+import { AntdProvider } from '@/components/AntdProvider'
+import { router } from './router'
 import './styles/styles.css'
-
-const router = createRouter({
-  routeTree,
-  defaultPreload: 'intent',
-  scrollRestoration: true,
-})
-
-declare module '@tanstack/react-router' {
-  interface Register {
-    router: typeof router
-  }
-}
+import './styles/admin.css'
 
 const rootElement = document.getElementById('app')
 
 if (rootElement && !rootElement.innerHTML) {
   createRoot(rootElement).render(
     <StrictMode>
-      <RouterProvider router={router} />
+      <AntdProvider>
+        <RouterProvider router={router} />
+      </AntdProvider>
     </StrictMode>,
   )
 }

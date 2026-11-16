@@ -9,14 +9,22 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './pages/__root'
-import { Route as SplatRouteImport } from './pages/$'
+import { Route as AuthRouteImport } from './pages/_auth'
 import { Route as LoginRouteImport } from './pages/login'
 import { Route as AuthIndexRouteImport } from './pages/_auth/index'
+import { Route as AuthSplatRouteImport } from './pages/_auth/$'
 import { Route as AuthCountIndexRouteImport } from './pages/_auth/count/index'
+import { Route as AuthSystemDeptIndexRouteImport } from './pages/_auth/system/dept/index'
+import { Route as AuthSystemDictIndexRouteImport } from './pages/_auth/system/dict/index'
+import { Route as AuthSystemMenuIndexRouteImport } from './pages/_auth/system/menu/index'
+import { Route as AuthSystemRoleIndexRouteImport } from './pages/_auth/system/role/index'
+import { Route as AuthSystemUserIndexRouteImport } from './pages/_auth/system/user/index'
+import { Route as AuthSystemDictDataIndexDictIdRouteImport } from './pages/_auth/system/dict-data/index.$dictId'
+import { Route as AuthSystemLogLogininforIndexRouteImport } from './pages/_auth/system/log/logininfor/index'
+import { Route as AuthSystemLogOperlogIndexRouteImport } from './pages/_auth/system/log/operlog/index'
 
-const SplatRoute = SplatRouteImport.update({
-  id: '/$',
-  path: '/$',
+const AuthRoute = AuthRouteImport.update({
+  id: '/_auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -25,57 +33,166 @@ const LoginRoute = LoginRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthIndexRoute = AuthIndexRouteImport.update({
-  id: '/_auth/',
+  id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthSplatRoute = AuthSplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => AuthRoute,
 } as any)
 const AuthCountIndexRoute = AuthCountIndexRouteImport.update({
-  id: '/_auth/count/',
+  id: '/count/',
   path: '/count/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthRoute,
 } as any)
+const AuthSystemDeptIndexRoute = AuthSystemDeptIndexRouteImport.update({
+  id: '/system/dept/',
+  path: '/system/dept/',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthSystemDictIndexRoute = AuthSystemDictIndexRouteImport.update({
+  id: '/system/dict/',
+  path: '/system/dict/',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthSystemMenuIndexRoute = AuthSystemMenuIndexRouteImport.update({
+  id: '/system/menu/',
+  path: '/system/menu/',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthSystemRoleIndexRoute = AuthSystemRoleIndexRouteImport.update({
+  id: '/system/role/',
+  path: '/system/role/',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthSystemUserIndexRoute = AuthSystemUserIndexRouteImport.update({
+  id: '/system/user/',
+  path: '/system/user/',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthSystemDictDataIndexDictIdRoute =
+  AuthSystemDictDataIndexDictIdRouteImport.update({
+    id: '/system/dict-data/index/$dictId',
+    path: '/system/dict-data/index/$dictId',
+    getParentRoute: () => AuthRoute,
+  } as any)
+const AuthSystemLogLogininforIndexRoute =
+  AuthSystemLogLogininforIndexRouteImport.update({
+    id: '/system/log/logininfor/',
+    path: '/system/log/logininfor/',
+    getParentRoute: () => AuthRoute,
+  } as any)
+const AuthSystemLogOperlogIndexRoute =
+  AuthSystemLogOperlogIndexRouteImport.update({
+    id: '/system/log/operlog/',
+    path: '/system/log/operlog/',
+    getParentRoute: () => AuthRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
-  '/$': typeof SplatRoute
-  '/login': typeof LoginRoute
   '/': typeof AuthIndexRoute
+  '/login': typeof LoginRoute
+  '/$': typeof AuthSplatRoute
   '/count/': typeof AuthCountIndexRoute
+  '/system/dept/': typeof AuthSystemDeptIndexRoute
+  '/system/dict/': typeof AuthSystemDictIndexRoute
+  '/system/menu/': typeof AuthSystemMenuIndexRoute
+  '/system/role/': typeof AuthSystemRoleIndexRoute
+  '/system/user/': typeof AuthSystemUserIndexRoute
+  '/system/log/logininfor/': typeof AuthSystemLogLogininforIndexRoute
+  '/system/log/operlog/': typeof AuthSystemLogOperlogIndexRoute
+  '/system/dict-data/index/$dictId': typeof AuthSystemDictDataIndexDictIdRoute
 }
 export interface FileRoutesByTo {
-  '/$': typeof SplatRoute
   '/login': typeof LoginRoute
+  '/$': typeof AuthSplatRoute
   '/': typeof AuthIndexRoute
   '/count': typeof AuthCountIndexRoute
+  '/system/dept': typeof AuthSystemDeptIndexRoute
+  '/system/dict': typeof AuthSystemDictIndexRoute
+  '/system/menu': typeof AuthSystemMenuIndexRoute
+  '/system/role': typeof AuthSystemRoleIndexRoute
+  '/system/user': typeof AuthSystemUserIndexRoute
+  '/system/log/logininfor': typeof AuthSystemLogLogininforIndexRoute
+  '/system/log/operlog': typeof AuthSystemLogOperlogIndexRoute
+  '/system/dict-data/index/$dictId': typeof AuthSystemDictDataIndexDictIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/$': typeof SplatRoute
+  '/_auth': typeof AuthRouteWithChildren
   '/login': typeof LoginRoute
+  '/_auth/$': typeof AuthSplatRoute
   '/_auth/': typeof AuthIndexRoute
   '/_auth/count/': typeof AuthCountIndexRoute
+  '/_auth/system/dept/': typeof AuthSystemDeptIndexRoute
+  '/_auth/system/dict/': typeof AuthSystemDictIndexRoute
+  '/_auth/system/menu/': typeof AuthSystemMenuIndexRoute
+  '/_auth/system/role/': typeof AuthSystemRoleIndexRoute
+  '/_auth/system/user/': typeof AuthSystemUserIndexRoute
+  '/_auth/system/log/logininfor/': typeof AuthSystemLogLogininforIndexRoute
+  '/_auth/system/log/operlog/': typeof AuthSystemLogOperlogIndexRoute
+  '/_auth/system/dict-data/index/$dictId': typeof AuthSystemDictDataIndexDictIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/$' | '/login' | '/' | '/count/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/$'
+    | '/count/'
+    | '/system/dept/'
+    | '/system/dict/'
+    | '/system/menu/'
+    | '/system/role/'
+    | '/system/user/'
+    | '/system/log/logininfor/'
+    | '/system/log/operlog/'
+    | '/system/dict-data/index/$dictId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/$' | '/login' | '/' | '/count'
-  id: '__root__' | '/$' | '/login' | '/_auth/' | '/_auth/count/'
+  to:
+    | '/login'
+    | '/$'
+    | '/'
+    | '/count'
+    | '/system/dept'
+    | '/system/dict'
+    | '/system/menu'
+    | '/system/role'
+    | '/system/user'
+    | '/system/log/logininfor'
+    | '/system/log/operlog'
+    | '/system/dict-data/index/$dictId'
+  id:
+    | '__root__'
+    | '/_auth'
+    | '/login'
+    | '/_auth/$'
+    | '/_auth/'
+    | '/_auth/count/'
+    | '/_auth/system/dept/'
+    | '/_auth/system/dict/'
+    | '/_auth/system/menu/'
+    | '/_auth/system/role/'
+    | '/_auth/system/user/'
+    | '/_auth/system/log/logininfor/'
+    | '/_auth/system/log/operlog/'
+    | '/_auth/system/dict-data/index/$dictId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  SplatRoute: typeof SplatRoute
+  AuthRoute: typeof AuthRouteWithChildren
   LoginRoute: typeof LoginRoute
-  AuthIndexRoute: typeof AuthIndexRoute
-  AuthCountIndexRoute: typeof AuthCountIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/$': {
-      id: '/$'
-      path: '/$'
-      fullPath: '/$'
-      preLoaderRoute: typeof SplatRouteImport
+    '/_auth': {
+      id: '/_auth'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -90,23 +207,114 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof AuthIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/$': {
+      id: '/_auth/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof AuthSplatRouteImport
+      parentRoute: typeof AuthRoute
     }
     '/_auth/count/': {
       id: '/_auth/count/'
       path: '/count'
       fullPath: '/count/'
       preLoaderRoute: typeof AuthCountIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/system/dept/': {
+      id: '/_auth/system/dept/'
+      path: '/system/dept'
+      fullPath: '/system/dept/'
+      preLoaderRoute: typeof AuthSystemDeptIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/system/dict/': {
+      id: '/_auth/system/dict/'
+      path: '/system/dict'
+      fullPath: '/system/dict/'
+      preLoaderRoute: typeof AuthSystemDictIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/system/menu/': {
+      id: '/_auth/system/menu/'
+      path: '/system/menu'
+      fullPath: '/system/menu/'
+      preLoaderRoute: typeof AuthSystemMenuIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/system/role/': {
+      id: '/_auth/system/role/'
+      path: '/system/role'
+      fullPath: '/system/role/'
+      preLoaderRoute: typeof AuthSystemRoleIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/system/user/': {
+      id: '/_auth/system/user/'
+      path: '/system/user'
+      fullPath: '/system/user/'
+      preLoaderRoute: typeof AuthSystemUserIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/system/dict-data/index/$dictId': {
+      id: '/_auth/system/dict-data/index/$dictId'
+      path: '/system/dict-data/index/$dictId'
+      fullPath: '/system/dict-data/index/$dictId'
+      preLoaderRoute: typeof AuthSystemDictDataIndexDictIdRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/system/log/logininfor/': {
+      id: '/_auth/system/log/logininfor/'
+      path: '/system/log/logininfor'
+      fullPath: '/system/log/logininfor/'
+      preLoaderRoute: typeof AuthSystemLogLogininforIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/system/log/operlog/': {
+      id: '/_auth/system/log/operlog/'
+      path: '/system/log/operlog'
+      fullPath: '/system/log/operlog/'
+      preLoaderRoute: typeof AuthSystemLogOperlogIndexRouteImport
+      parentRoute: typeof AuthRoute
     }
   }
 }
 
-const rootRouteChildren: RootRouteChildren = {
-  SplatRoute: SplatRoute,
-  LoginRoute: LoginRoute,
+interface AuthRouteChildren {
+  AuthSplatRoute: typeof AuthSplatRoute
+  AuthIndexRoute: typeof AuthIndexRoute
+  AuthCountIndexRoute: typeof AuthCountIndexRoute
+  AuthSystemDeptIndexRoute: typeof AuthSystemDeptIndexRoute
+  AuthSystemDictIndexRoute: typeof AuthSystemDictIndexRoute
+  AuthSystemMenuIndexRoute: typeof AuthSystemMenuIndexRoute
+  AuthSystemRoleIndexRoute: typeof AuthSystemRoleIndexRoute
+  AuthSystemUserIndexRoute: typeof AuthSystemUserIndexRoute
+  AuthSystemLogLogininforIndexRoute: typeof AuthSystemLogLogininforIndexRoute
+  AuthSystemLogOperlogIndexRoute: typeof AuthSystemLogOperlogIndexRoute
+  AuthSystemDictDataIndexDictIdRoute: typeof AuthSystemDictDataIndexDictIdRoute
+}
+
+const AuthRouteChildren: AuthRouteChildren = {
+  AuthSplatRoute: AuthSplatRoute,
   AuthIndexRoute: AuthIndexRoute,
   AuthCountIndexRoute: AuthCountIndexRoute,
+  AuthSystemDeptIndexRoute: AuthSystemDeptIndexRoute,
+  AuthSystemDictIndexRoute: AuthSystemDictIndexRoute,
+  AuthSystemMenuIndexRoute: AuthSystemMenuIndexRoute,
+  AuthSystemRoleIndexRoute: AuthSystemRoleIndexRoute,
+  AuthSystemUserIndexRoute: AuthSystemUserIndexRoute,
+  AuthSystemLogLogininforIndexRoute: AuthSystemLogLogininforIndexRoute,
+  AuthSystemLogOperlogIndexRoute: AuthSystemLogOperlogIndexRoute,
+  AuthSystemDictDataIndexDictIdRoute: AuthSystemDictDataIndexDictIdRoute,
+}
+
+const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
+
+const rootRouteChildren: RootRouteChildren = {
+  AuthRoute: AuthRouteWithChildren,
+  LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

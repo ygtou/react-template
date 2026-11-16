@@ -13,7 +13,7 @@ export interface ThemeAction {
   toggleTheme: (event: MouseEvent) => void
 }
 
-export const THEME_STORAGE_KEY = 'theme-storage'
+export const THEME_STORAGE_KEY = import.meta.env.VITE_THEME_STORAGE_KEY
 
 function getPreferredTheme(): Theme {
   if (typeof window === 'undefined') {

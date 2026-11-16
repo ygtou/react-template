@@ -19,9 +19,9 @@ export const ResultEnum = {
 // 自定义 API 错误类
 export class ApiError extends Error {
   code: number
-  data?: any
+  data?: unknown
 
-  constructor(message: string, code: number, data?: any) {
+  constructor(message: string, code: number, data?: unknown) {
     super(message)
     this.name = 'ApiError'
     this.code = code
@@ -30,13 +30,14 @@ export class ApiError extends Error {
 }
 
 // API 响应结构类型
-export interface ApiResponse {
+export interface ApiResponse<T = unknown> {
   code: number
   msg?: string
-  data?: any
+  data?: T
   success?: boolean
   total?: number
-  rows?: any[]
+  more?: boolean
+  rows?: unknown[]
 }
 
 export interface RequestMeta {
@@ -74,43 +75,30 @@ export const ContentTypeEnum = {
  * @returns {string} 错误信息
  */
 export function ShowMessage(status: number | string): string {
-  let message: string
   switch (status) {
     case 400:
-      message = '请求错误(400)'
-      break
+      return '请求错误(400)'
     case 401:
-      message = '未授权，请重新登录(401)'
-      break
+      return '未授权，请重新登录(401)'
     case 403:
-      message = '拒绝访问(403)'
-      break
+      return '拒绝访问(403)'
     case 404:
-      message = '请求出错(404)'
-      break
+      return '请求出错(404)'
     case 408:
-      message = '请求超时(408)'
-      break
+      return '请求超时(408)'
     case 500:
-      message = '服务器错误(500)'
-      break
+      return '服务器错误(500)'
     case 501:
-      message = '服务未实现(501)'
-      break
+      return '服务未实现(501)'
     case 502:
-      message = '网络错误(502)'
-      break
+      return '网络错误(502)'
     case 503:
-      message = '服务不可用(503)'
-      break
+      return '服务不可用(503)'
     case 504:
-      message = '网络超时(504)'
-      break
+      return '网络超时(504)'
     case 505:
-      message = 'HTTP版本不受支持(505)'
-      break
+      return 'HTTP版本不受支持(505)'
     default:
-      message = `连接出错(${status})!`
+      return `连接出错(${status})!`
   }
-  return `${message}，请检查网络或联系管理员！`
 }

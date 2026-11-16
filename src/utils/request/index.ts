@@ -1,8 +1,7 @@
 import type { AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from 'axios'
 import type { ApiResponse, RequestConfig as BaseRequestConfig, RequestMeta } from './type'
-import { redirect } from '@tanstack/react-router'
 import axios from 'axios'
-import { getToken } from '@/utils/handleToken'
+import { getToken, removeToken } from '@/utils/handleToken'
 import { stringifyQuery } from './tools/queryString'
 import { ContentTypeEnum, ResultEnum, ShowMessage } from './type'
 
@@ -18,7 +17,7 @@ interface InterceptorsResponse extends AxiosResponse {
   config: InterceptorsConfig
 }
 
-export const baseURL = import.meta.env.VITE_BASE_URL
+export const baseURL = import.meta.env.DEV ? '/api' : (import.meta.env.VITE_BASE_URL || '/api')
 
 function shouldAttachToken(config: RequestConfig): boolean {
   if (config.meta?.ignoreAuth === true)
@@ -27,7 +26,7 @@ function shouldAttachToken(config: RequestConfig): boolean {
 }
 
 function shouldNotify(config: RequestConfig): boolean {
-  if (config.meta?.hideNotify === true )
+  if (config.meta?.hideNotify === true)
     return false
   return true
 }
@@ -40,7 +39,7 @@ export const axiosInstance = axios.create({
     'Accept': 'application/json, text/plain, */*',
   },
   paramsSerializer: {
-    serialize: params => stringifyQuery((params ?? {}) as Obj),
+    serialize: params => stringifyQuery((params ?? {}) as Record<string, unknown>),
   },
 })
 
@@ -75,8 +74,18 @@ axiosInstance.interceptors.response.use(
     const { code, msg, data } = payload
 
     if (code !== ResultEnum.Success0 && code !== ResultEnum.Success200) {
-      if (code === ResultEnum.Unauthorized && window.location.pathname !== import.meta.env.VITE_LOGIN_URL)
-        throw redirect({ to: import.meta.env.VITE_LOGIN_URL })
+      if (code === ResultEnum.Unauthorized) {
+        removeToken()
+        void import('@/stores/auth').then(m => m.useAuthStore.getState().resetState())
+        void import('@/stores/permission').then(m => m.usePermissionStore.getState().resetRoutes())
+        const loginUrl = import.meta.env.VITE_LOGIN_URL
+        if (window.location.pathname !== loginUrl) {
+          const redirectTo = window.location.pathname + window.location.search
+          void import('@/router').then(({ router }) => {
+            void router.navigate({ to: loginUrl, search: { redirect: redirectTo } })
+          })
+        }
+      }
       if (shouldNotify(response.config))
         console.error(`${msg}`)
       throw new Error(`请求失败 ${code}, ${msg}`)
