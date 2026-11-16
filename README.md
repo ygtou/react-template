@@ -1,14 +1,14 @@
-# React Template
+# React 模板
 
-Vite + React + TypeScript SPA starter with [React Router](https://reactrouter.com/) data mode, Tailwind CSS, Zustand, and Axios.
+基于 Vite + React + TypeScript 的 SPA 起步模板，使用 [React Router](https://reactrouter.com/) 数据模式、Tailwind CSS、Zustand 和 Axios。
 
-## Requirements
+## 环境要求
 
-- Node.js `^20.19.0 || >=22.12.0` (Vite 8)
+- Node.js `^20.19.0 || >=22.12.0`（Vite 8）
 - [pnpm](https://pnpm.io/) 10
-- Node.js `>=22.12` to run `pnpm test` (Vitest 5)
+- 运行 `pnpm test` 需要 Node.js `>=22.12`（Vitest 5）
 
-## Getting Started
+## 快速开始
 
 ```bash
 pnpm install
@@ -16,32 +16,32 @@ cp .env.example .env
 pnpm dev
 ```
 
-The app runs at http://localhost:3001.
+应用运行在 http://localhost:3001。
 
-## Scripts
+## 脚本
 
-| Script | Description |
+| 脚本 | 说明 |
 | --- | --- |
-| `pnpm dev` | Start the Vite dev server on port 3001 |
-| `pnpm build` | Production build |
-| `pnpm preview` | Preview the production build |
-| `pnpm test` | Run Vitest |
-| `pnpm typecheck` | Type-check with `tsc -b` |
-| `pnpm lint` | Lint with ESLint |
-| `pnpm lint:fix` | Lint and apply auto-fixes |
+| `pnpm dev` | 启动 Vite 开发服务器，端口 3001 |
+| `pnpm build` | 生产构建 |
+| `pnpm preview` | 预览生产构建 |
+| `pnpm test` | 运行 Vitest |
+| `pnpm typecheck` | 使用 `tsc -b` 做类型检查 |
+| `pnpm lint` | 使用 ESLint 检查 |
+| `pnpm lint:fix` | 使用 ESLint 检查并自动修复 |
 
-## Environment
+## 环境变量
 
-Copy `.env.example` to `.env`. Variables are Vite-prefixed and contain no secrets:
+将 `.env.example` 复制为 `.env`。变量都以 Vite 前缀命名，不含密钥：
 
-- `VITE_APP_TITLE` — document title helper
-- `VITE_BASE_URL` — backend origin; the dev server proxies `/api` to this URL
-- `VITE_LOGIN_URL` — login route used by the request helper
-- `VITE_TOKEN_KEY` — `sessionStorage` key for the auth token
+- `VITE_APP_TITLE` — 文档标题辅助变量
+- `VITE_BASE_URL` — 后端地址；开发服务器会把 `/api` 代理到该地址
+- `VITE_LOGIN_URL` — 请求封装使用的登录路由
+- `VITE_TOKEN_KEY` — 存放登录 token 的 `sessionStorage` 键名
 
-## Routing
+## 路由
 
-The app uses React Router data APIs (`createBrowserRouter` + `RouterProvider`) in a Vite SPA. Route objects live in `src/router/routes.tsx`; page modules live in `src/pages` and are not file-based routes.
+本项目在 Vite SPA 中使用 React Router 数据 API（`createBrowserRouter` + `RouterProvider`）。路由对象写在 `src/router/routes.tsx`；页面模块在 `src/pages`，不是基于文件的路由。
 
 ```tsx
 import { Link } from 'react-router'
@@ -49,23 +49,23 @@ import { Link } from 'react-router'
 <Link to="/login">Login</Link>
 ```
 
-Auth redirects run in route loaders. The root layout and error boundary are `src/router/RootLayout.tsx`.
+鉴权跳转在路由 loader 中完成。根布局和错误边界在 `src/router/RootLayout.tsx`。
 
-## Styling
+## 样式
 
-This project uses [Tailwind CSS](https://tailwindcss.com/) v4 (`src/styles/tailwind.css`).
+本项目使用 [Tailwind CSS](https://tailwindcss.com/) v4（`src/styles/tailwind.css`）。
 
-To remove Tailwind:
+若要移除 Tailwind：
 
-1. Drop the Tailwind import from `src/styles/styles.css`
-2. Remove `tailwindcss()` from `vite.config.ts`
-3. Uninstall `@tailwindcss/vite`, `tailwindcss`, and related plugins
+1. 从 `src/styles/styles.css` 中去掉 Tailwind 的导入
+2. 从 `vite.config.ts` 中移除 `tailwindcss()`
+3. 卸载 `@tailwindcss/vite`、`tailwindcss` 及相关插件
 
-## Testing
+## 测试
 
-[Vitest](https://vitest.dev/) is configured in `vite.config.ts`. Add tests next to source files (`*.test.ts`) and run `pnpm test`. Auth-guard tests mount a `createMemoryRouter` with `RouterProvider`.
+[Vitest](https://vitest.dev/) 的配置在 `vite.config.ts`。测试文件放在源码旁边（`*.test.ts`），运行 `pnpm test`。鉴权守卫测试会挂载带 `RouterProvider` 的 `createMemoryRouter`。
 
-## Learn More
+## 了解更多
 
 - [Vite](https://vite.dev/)
 - [React Router](https://reactrouter.com/)
