@@ -1,7 +1,7 @@
 import type { MenuProps } from 'antd'
 import type { RouterRecord } from '@/types/system'
 import { LogoutOutlined, MenuFoldOutlined, MenuUnfoldOutlined } from '@ant-design/icons'
-import { Breadcrumb, Button, Dropdown, Layout, Menu, theme } from 'antd'
+import { Breadcrumb, Button, Dropdown, Layout, Menu } from 'antd'
 import { useMemo, useState } from 'react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router'
 import { useTheme } from '@/hooks/useTheme'
@@ -63,7 +63,6 @@ export function AdminLayout() {
   const sidebarRouters = usePermissionStore(s => s.sidebarRouters)
   const navigate = useNavigate()
   const { pathname } = useLocation()
-  const { token } = theme.useToken()
 
   const items = useMemo(() => toMenuItems(sidebarRouters), [sidebarRouters])
   const view = useMemo(
@@ -104,23 +103,21 @@ export function AdminLayout() {
   }
 
   return (
-    <Layout style={{ minHeight: '100vh' }}>
-      <Sider trigger={null} collapsible collapsed={collapsed} theme="dark" width={210}>
-        <div
-          style={{
-            height: 50,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: '#fff',
-            fontWeight: 600,
-            letterSpacing: '0.04em',
-          }}
-        >
+    <Layout className="admin-layout">
+      <Sider
+        className="admin-sider"
+        trigger={null}
+        collapsible
+        collapsed={collapsed}
+        theme="light"
+        width={230}
+        collapsedWidth={64}
+      >
+        <div className="admin-logo">
           {collapsed ? '管' : '管理系统'}
         </div>
         <Menu
-          theme="dark"
+          theme="light"
           mode="inline"
           selectedKeys={selectedKeys}
           defaultOpenKeys={openKeys}
@@ -132,19 +129,8 @@ export function AdminLayout() {
           }}
         />
       </Sider>
-      <Layout>
-        <Header
-          style={{
-            height: 50,
-            lineHeight: '50px',
-            padding: '0 16px',
-            background: token.colorBgContainer,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            borderBottom: `1px solid ${token.colorBorderSecondary}`,
-          }}
-        >
+      <Layout style={{ background: 'transparent' }}>
+        <Header className="admin-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <Button
               type="text"
@@ -177,7 +163,7 @@ export function AdminLayout() {
             </Dropdown>
           </div>
         </Header>
-        <Content style={{ margin: 16 }}>
+        <Content className="admin-content">
           <Outlet />
         </Content>
       </Layout>

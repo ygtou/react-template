@@ -11,6 +11,12 @@ export function AntdProvider({ children }: { children: ReactNode }) {
       locale={zhCN}
       theme={{
         algorithm: isDark ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
+        token: {
+          colorPrimary: '#1A82E3',
+          colorInfo: '#1A82E3',
+          borderRadius: 6,
+          fontFamily: 'Microsoft YaHei, PingFang SC, Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif',
+        },
       }}
     >
       <App>{children}</App>

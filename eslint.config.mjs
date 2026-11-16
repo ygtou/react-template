@@ -46,7 +46,7 @@ export default antfu({
       'tailwindcss/no-arbitrary-value': 'off',
       'tailwindcss/no-custom-classname': [
         'warn',
-        { whitelist: ['custom\\-*'] },
+        { whitelist: ['custom\\-*', 'admin\\-.+'] },
       ],
       'tailwindcss/no-contradicting-classname': 'warn',
     },
