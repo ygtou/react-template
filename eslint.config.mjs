@@ -3,7 +3,6 @@ import eslintPluginTailwindcss from 'eslint-plugin-tailwindcss'
 
 export default antfu({
   ignores: [
-    '**/routeTree.gen.ts',
     '**/auto-imports.d.ts',
     '.opencode/**',
   ],
@@ -57,12 +56,6 @@ export default antfu({
     rules: {
       // 只在此文件迁移 onlyBuiltDependencies，不强制套用 antfu 的 pnpm 默认安全项
       'pnpm/yaml-enforce-settings': 'off',
-    },
-  },
-  {
-    files: ['**/routeTree.gen.ts'],
-    rules: {
-      'eslint-comments/no-unlimited-disable': 'off',
     },
   },
   {

@@ -1,14 +1,6 @@
-import { createRouter } from '@tanstack/react-router'
-import { routeTree } from '../routeTree.gen'
+import { createBrowserRouter } from 'react-router'
+import { routes } from './routes'
 
-export const router = createRouter({
-  routeTree,
-  defaultPreload: 'intent',
-  scrollRestoration: true,
-})
+export const router = createBrowserRouter(routes)
 
-declare module '@tanstack/react-router' {
-  interface Register {
-    router: typeof router
-  }
-}
+export { routes }

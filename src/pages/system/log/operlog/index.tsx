@@ -1,15 +1,10 @@
 import type { TableColumnsType } from 'antd'
 import type { OperLogInfo } from '@/types/system'
-import { createFileRoute } from '@tanstack/react-router'
 import { App, Form, Input, Modal, Select, Space, Table } from 'antd'
 import { useEffect, useMemo, useState } from 'react'
 import { cleanOperlog, delOperlog, listOperlog } from '@/api/monitor/operlog'
 import { AuthButton } from '@/components/AuthButton'
 import { confirm } from '@/utils/confirm'
-
-export const Route = createFileRoute('/_auth/system/log/operlog/')({
-  component: OperlogPage,
-})
 
 interface Query {
   pageNum: number

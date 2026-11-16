@@ -82,7 +82,7 @@ axiosInstance.interceptors.response.use(
         if (window.location.pathname !== loginUrl) {
           const redirectTo = window.location.pathname + window.location.search
           void import('@/router').then(({ router }) => {
-            void router.navigate({ to: loginUrl, search: { redirect: redirectTo } })
+            void router.navigate(`${loginUrl}?redirect=${encodeURIComponent(redirectTo)}`)
           })
         }
       }

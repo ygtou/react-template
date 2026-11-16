@@ -1,13 +1,5 @@
-import { createFileRoute } from '@tanstack/react-router'
 import { Card, Typography } from 'antd'
 import { useAuthStore } from '@/stores/auth'
-
-/**
- * 权限路由都写在 _auth 目录下
- */
-export const Route = createFileRoute('/_auth/')({
-  component: DashboardPage,
-})
 
 export function DashboardPage() {
   const nickName = useAuthStore(s => s.nickName)

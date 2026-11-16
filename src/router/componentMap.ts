@@ -1,13 +1,13 @@
 import type { ComponentType } from 'react'
 import { NotFoundPage } from '@/components/NotFoundPage'
-import { DashboardPage } from '@/pages/_auth/index'
-import { DeptPage } from '@/pages/_auth/system/dept/index'
-import { DictTypePage } from '@/pages/_auth/system/dict/index'
-import { LogininforPage } from '@/pages/_auth/system/log/logininfor/index'
-import { OperlogPage } from '@/pages/_auth/system/log/operlog/index'
-import { MenuPage } from '@/pages/_auth/system/menu/index'
-import { RolePage } from '@/pages/_auth/system/role/index'
-import { UserPage } from '@/pages/_auth/system/user/index'
+import { DashboardPage } from '@/pages'
+import { DeptPage } from '@/pages/system/dept'
+import { DictTypePage } from '@/pages/system/dict'
+import { LogininforPage } from '@/pages/system/log/logininfor'
+import { OperlogPage } from '@/pages/system/log/operlog'
+import { MenuPage } from '@/pages/system/menu'
+import { RolePage } from '@/pages/system/role'
+import { UserPage } from '@/pages/system/user'
 
 export const viewComponentMap: Record<string, ComponentType> = {
   'dashboard/index': DashboardPage,

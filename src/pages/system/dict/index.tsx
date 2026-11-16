@@ -1,17 +1,12 @@
 import type { TableColumnsType } from 'antd'
 import type { DictTypeInfo } from '@/types/system'
-import { createFileRoute } from '@tanstack/react-router'
 import { App, Form, Input, Modal, Radio, Space, Table } from 'antd'
 import { useEffect, useMemo, useState } from 'react'
+import { useNavigate } from 'react-router'
 import { addDictType, delDictType, getDictType, listDictType, updateDictType } from '@/api/system/dict'
 import { AuthButton } from '@/components/AuthButton'
 import { useDictItem } from '@/hooks/useDict'
-import { router } from '@/router'
 import { confirm } from '@/utils/confirm'
-
-export const Route = createFileRoute('/_auth/system/dict/')({
-  component: DictTypePage,
-})
 
 interface Query {
   pageNum: number
@@ -22,6 +17,7 @@ interface Query {
 }
 
 export function DictTypePage() {
+  const navigate = useNavigate()
   const { message, modal } = App.useApp()
   const statusDict = useDictItem('sys_normal_disable')
   const [loading, setLoading] = useState(false)
@@ -99,7 +95,7 @@ export function DictTypePage() {
       title: '字典类型',
       dataIndex: 'dictType',
       render: (value: string, row) => (
-        <a onClick={() => void router.navigate({ to: '/system/dict-data/index/$dictId', params: { dictId: String(row.dictId) } })}>
+        <a onClick={() => void navigate(`/system/dict-data/index/${row.dictId}`)}>
           {value}
         </a>
       ),

@@ -1,7 +1,6 @@
 import type { TableColumnsType } from 'antd'
 import type { DataNode } from 'antd/es/tree'
 import type { MenuInfo, RoleInfo } from '@/types/system'
-import { createFileRoute } from '@tanstack/react-router'
 import { App, Form, Input, InputNumber, Modal, Radio, Space, Switch, Table, Tree } from 'antd'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -17,10 +16,6 @@ import { AuthButton } from '@/components/AuthButton'
 import { useDictItem } from '@/hooks/useDict'
 import { hasPermission } from '@/utils/auth'
 import { confirm } from '@/utils/confirm'
-
-export const Route = createFileRoute('/_auth/system/role/')({
-  component: RolePage,
-})
 
 interface Query {
   pageNum: number

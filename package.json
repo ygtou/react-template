@@ -8,7 +8,6 @@
   },
   "scripts": {
     "dev": "vite dev --port 3001",
-    "generate-routes": "tsr generate",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
@@ -19,11 +18,11 @@
   "dependencies": {
     "@ant-design/icons": "^6.3.4",
     "@tanstack/react-query": "^5.107.1",
-    "@tanstack/react-router": "^1.170.46",
     "antd": "^6.7.0",
     "axios": "^1.21.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-router": "^8.5.1",
     "zustand": "^5.1.0"
   },
   "devDependencies": {
@@ -35,10 +34,6 @@
     "@rolldown/plugin-babel": "^0.3.1",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
-    "@tanstack/devtools-vite": "^0.8.6",
-    "@tanstack/react-devtools": "^0.10.14",
-    "@tanstack/react-router-devtools": "^1.167.3",
-    "@tanstack/router-plugin": "^1.169.0",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

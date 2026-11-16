@@ -1,13 +1,15 @@
 import { Button, Result } from 'antd'
-import { router } from '@/router'
+import { useNavigate } from 'react-router'
 
 export function NotFoundPage() {
+  const navigate = useNavigate()
+
   return (
     <Result
       status="404"
       title="404"
       subTitle="页面不存在"
-      extra={<Button type="primary" onClick={() => void router.navigate({ to: '/' })}>返回首页</Button>}
+      extra={<Button type="primary" onClick={() => void navigate('/')}>返回首页</Button>}
     />
   )
 }

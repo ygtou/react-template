@@ -1,12 +1,11 @@
 import type { MenuProps } from 'antd'
 import type { RouterRecord } from '@/types/system'
 import { LogoutOutlined, MenuFoldOutlined, MenuUnfoldOutlined } from '@ant-design/icons'
-import { Link, Outlet, useRouterState } from '@tanstack/react-router'
 import { Breadcrumb, Button, Dropdown, Layout, Menu, theme } from 'antd'
 import { useMemo, useState } from 'react'
+import { Link, Outlet, useLocation, useNavigate } from 'react-router'
 import { useTheme } from '@/hooks/useTheme'
 import { MenuIcon } from '@/layout/menuIcons'
-import { router } from '@/router'
 import { useAuthStore } from '@/stores/auth'
 import { usePermissionStore } from '@/stores/permission'
 import { findViewByPath, resolveMenuPath, showingChildren } from '@/utils/menuPath'
@@ -62,7 +61,8 @@ export function AdminLayout() {
   const nickName = useAuthStore(s => s.nickName)
   const name = useAuthStore(s => s.name)
   const sidebarRouters = usePermissionStore(s => s.sidebarRouters)
-  const pathname = useRouterState({ select: s => s.location.pathname })
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
   const { token } = theme.useToken()
 
   const items = useMemo(() => toMenuItems(sidebarRouters), [sidebarRouters])
@@ -100,7 +100,7 @@ export function AdminLayout() {
 
   async function onLogout() {
     await useAuthStore.getState().logout()
-    await router.navigate({ to: '/login', search: { redirect: undefined } })
+    await navigate('/login')
   }
 
   return (
@@ -128,7 +128,7 @@ export function AdminLayout() {
           onClick={({ key }) => {
             if (isExternal(key))
               return
-            void router.navigate({ to: key as never })
+            void navigate(key)
           }}
         />
       </Sider>

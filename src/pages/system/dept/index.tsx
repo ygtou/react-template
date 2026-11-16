@@ -1,6 +1,5 @@
 import type { TableColumnsType } from 'antd'
 import type { DeptInfo } from '@/types/system'
-import { createFileRoute } from '@tanstack/react-router'
 import { App, Form, Input, InputNumber, Modal, Radio, Space, Table, TreeSelect } from 'antd'
 import { useEffect, useMemo, useState } from 'react'
 import { addDept, delDept, getDept, listDept, updateDept } from '@/api/system/dept'
@@ -8,10 +7,6 @@ import { AuthButton } from '@/components/AuthButton'
 import { useDictItem } from '@/hooks/useDict'
 import { confirm } from '@/utils/confirm'
 import { handleTree } from '@/utils/tree'
-
-export const Route = createFileRoute('/_auth/system/dept/')({
-  component: DeptPage,
-})
 
 interface Query {
   deptName?: string

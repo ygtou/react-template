@@ -1,15 +1,10 @@
 import type { TableColumnsType } from 'antd'
 import type { LoginLogInfo } from '@/types/system'
-import { createFileRoute } from '@tanstack/react-router'
 import { App, Form, Input, Select, Space, Table } from 'antd'
 import { useEffect, useMemo, useState } from 'react'
 import { cleanLogininfor, delLogininfor, listLogininfor } from '@/api/monitor/logininfor'
 import { AuthButton } from '@/components/AuthButton'
 import { confirm } from '@/utils/confirm'
-
-export const Route = createFileRoute('/_auth/system/log/logininfor/')({
-  component: LogininforPage,
-})
 
 interface Query {
   pageNum: number

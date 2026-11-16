@@ -1,20 +1,15 @@
 import type { TableColumnsType } from 'antd'
 import type { DictDataInfo, DictTypeInfo } from '@/types/system'
-import { createFileRoute } from '@tanstack/react-router'
 import { App, Form, Input, InputNumber, Modal, Radio, Space, Table, Typography } from 'antd'
 import { useEffect, useMemo, useState } from 'react'
+import { useNavigate, useParams } from 'react-router'
 import { addDictData, delDictData, getDictData, getDictType, listDictData, updateDictData } from '@/api/system/dict'
 import { AuthButton } from '@/components/AuthButton'
 import { useDictItem } from '@/hooks/useDict'
-import { router } from '@/router'
 import { confirm } from '@/utils/confirm'
 
-export const Route = createFileRoute('/_auth/system/dict-data/index/$dictId')({
-  component: DictDataRoute,
-})
-
-function DictDataRoute() {
-  const { dictId } = Route.useParams()
+export function DictDataRoute() {
+  const { dictId } = useParams()
   return <DictDataPage dictId={Number(dictId)} />
 }
 
@@ -27,6 +22,7 @@ interface Query {
 }
 
 export function DictDataPage({ dictId }: { dictId: number }) {
+  const navigate = useNavigate()
   const { message, modal } = App.useApp()
   const statusDict = useDictItem('sys_normal_disable')
   const [dictType, setDictType] = useState<DictTypeInfo>()
@@ -130,7 +126,7 @@ export function DictDataPage({ dictId }: { dictId: number }) {
   return (
     <div>
       <Space style={{ marginBottom: 16 }}>
-        <AuthButton perm="system:dict:list" onClick={() => void router.navigate({ to: '/system/dict' })}>返回</AuthButton>
+        <AuthButton perm="system:dict:list" onClick={() => void navigate('/system/dict')}>返回</AuthButton>
         <Typography.Text>
           字典类型：
           {dictType?.dictName}

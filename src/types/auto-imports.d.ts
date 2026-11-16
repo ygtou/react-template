@@ -16,7 +16,9 @@ declare global {
   const ContentTypeEnum: typeof import('../utils/request/type').ContentTypeEnum
   const Fragment: typeof import('react').Fragment
   const HOME_ROUTE: typeof import('../utils/menuPath').HOME_ROUTE
+  const Link: typeof import('react-router').Link
   const NotFoundPage: typeof import('../components/NotFoundPage').NotFoundPage
+  const Outlet: typeof import('react-router').Outlet
   const ResultEnum: typeof import('../utils/request/type').ResultEnum
   const SUPER_ROLE: typeof import('../utils/auth').SUPER_ROLE
   const ShowMessage: typeof import('../utils/request/type').ShowMessage
@@ -63,16 +65,18 @@ declare global {
   const useImperativeHandle: typeof import('react').useImperativeHandle
   const useInsertionEffect: typeof import('react').useInsertionEffect
   const useLayoutEffect: typeof import('react').useLayoutEffect
-  const useMatch: typeof import('@tanstack/react-router').useMatch
+  const useLoaderData: typeof import('react-router').useLoaderData
+  const useLocation: typeof import('react-router').useLocation
+  const useMatch: typeof import('react-router').useMatch
+  const useMatches: typeof import('react-router').useMatches
   const useMemo: typeof import('react').useMemo
-  const useNavigate: typeof import('@tanstack/react-router').useNavigate
+  const useNavigate: typeof import('react-router').useNavigate
   const useOptimistic: typeof import('react').useOptimistic
-  const useParams: typeof import('@tanstack/react-router').useParams
+  const useParams: typeof import('react-router').useParams
   const usePermissionStore: typeof import('../stores/permission').usePermissionStore
   const useReducer: typeof import('react').useReducer
   const useRef: typeof import('react').useRef
-  const useRouter: typeof import('@tanstack/react-router').useRouter
-  const useSearch: typeof import('@tanstack/react-router').useSearch
+  const useSearchParams: typeof import('react-router').useSearchParams
   const useState: typeof import('react').useState
   const useSyncExternalStore: typeof import('react').useSyncExternalStore
   const useTheme: typeof import('../hooks/useTheme').useTheme

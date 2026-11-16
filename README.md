@@ -1,6 +1,6 @@
 # React Template
 
-Vite + React + TypeScript SPA starter with [TanStack Router](https://tanstack.com/router), Tailwind CSS, Zustand, and Axios.
+Vite + React + TypeScript SPA starter with [React Router](https://reactrouter.com/) data mode, Tailwind CSS, Zustand, and Axios.
 
 ## Requirements
 
@@ -29,7 +29,6 @@ The app runs at http://localhost:3001.
 | `pnpm typecheck` | Type-check with `tsc -b` |
 | `pnpm lint` | Lint with ESLint |
 | `pnpm lint:fix` | Lint and apply auto-fixes |
-| `pnpm generate-routes` | Regenerate TanStack Router files |
 
 ## Environment
 
@@ -42,15 +41,15 @@ Copy `.env.example` to `.env`. Variables are Vite-prefixed and contain no secret
 
 ## Routing
 
-File-based routes live in `src/pages`. TanStack Router generates `src/routeTree.gen.ts`.
+The app uses React Router data APIs (`createBrowserRouter` + `RouterProvider`) in a Vite SPA. Route objects live in `src/router/routes.tsx`; page modules live in `src/pages` and are not file-based routes.
 
 ```tsx
-import { Link } from '@tanstack/react-router'
+import { Link } from 'react-router'
 
 <Link to="/login">Login</Link>
 ```
 
-The root layout is `src/pages/__root.tsx`.
+Auth redirects run in route loaders. The root layout and error boundary are `src/router/RootLayout.tsx`.
 
 ## Styling
 
@@ -64,10 +63,10 @@ To remove Tailwind:
 
 ## Testing
 
-[Vitest](https://vitest.dev/) is configured in `vite.config.ts`. Add tests next to source files (`*.test.ts`) and run `pnpm test`.
+[Vitest](https://vitest.dev/) is configured in `vite.config.ts`. Add tests next to source files (`*.test.ts`) and run `pnpm test`. Auth-guard tests mount a `createMemoryRouter` with `RouterProvider`.
 
 ## Learn More
 
 - [Vite](https://vite.dev/)
-- [TanStack Router](https://tanstack.com/router)
+- [React Router](https://reactrouter.com/)
 - [Tailwind CSS](https://tailwindcss.com/)

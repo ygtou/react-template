@@ -1,29 +1,13 @@
-import { createFileRoute, redirect, useNavigate, useSearch } from '@tanstack/react-router'
 import { useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router'
 import { useTheme } from '@/hooks/useTheme'
 import { useAuthStore } from '@/stores/auth'
-import { getToken } from '@/utils/handleToken'
 
-interface LoginSearch {
-  redirect?: string
-}
-
-export const Route = createFileRoute('/login')({
-  validateSearch: (search: Record<string, unknown>): LoginSearch => ({
-    redirect: typeof search.redirect === 'string' ? search.redirect : undefined,
-  }),
-  beforeLoad: ({ search }) => {
-    if (getToken()) {
-      throw redirect({ href: search.redirect || '/' })
-    }
-  },
-  component: LoginPage,
-})
-
-function LoginPage() {
+export function LoginPage() {
   const login = useAuthStore(s => s.login)
   const navigate = useNavigate()
-  const { redirect: redirectTo } = useSearch({ from: '/login' })
+  const [searchParams] = useSearchParams()
+  const redirectTo = searchParams.get('redirect') || undefined
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -38,9 +22,9 @@ function LoginPage() {
     try {
       await login(username, password)
       if (redirectTo && redirectTo.startsWith('/') && !redirectTo.startsWith('//'))
-        await navigate({ href: redirectTo })
+        await navigate(redirectTo)
       else
-        await navigate({ to: '/' })
+        await navigate('/')
     }
     catch (err) {
       setError((err as Error).message)
